@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Межкультурный мост: Сравнение социальных норм народов мира</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f9fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* шапка */
+        .hero {
+            background: linear-gradient(135deg, #1e3c2c 0%, #2a5a3a 100%);
+            color: white;
+            padding: 48px 0 56px 0;
+            border-radius: 0 0 2rem 2rem;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 680px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* фильтры/категории */
+        .filters {
+            background: white;
+            border-radius: 64px;
+            padding: 6px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #2c3e2f;
+            font-family: inherit;
+        }
+
+        .filter-btn.active {
+            background: #2a5a3a;
+            color: white;
+            box-shadow: 0 2px 8px rgba(42,90,58,0.3);
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #eef3ec;
+        }
+
+        /* таблица для сравнения — основная сетка (карточки на десктопе и планшете) */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 32px 0 48px;
+        }
+
+        /* карточка народа */
+        .culture-card {
+            background: white;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: #fef9e6;
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0e2c5;
+        }
+
+        .card-header h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2c3e2f;
+            letter-spacing: -0.3px;
+        }
+
+        .region {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #8b6b3d;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .norm-list {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .norm-item {
+            border-left: 4px solid #c1d5b5;
+            padding-left: 14px;
+        }
+
+        .norm-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #6c8b6e;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .norm-desc {
+            font-size: 0.95rem;
+            color: #1f2f26;
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            background: #f0f3ea;
+            padding: 14px 20px;
+            font-size: 0.8rem;
+            color: #4a5b44;
+            border-top: 1px solid #e0e6d6;
+            margin-top: auto;
+        }
+
+        /* инфо-секция "контекст" */
+        .context-section {
+            background: #eef2e9;
+            border-radius: 2rem;
+            padding: 32px 28px;
+            margin: 40px 0 60px;
+        }
+
+        .context-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3c2c;
+            margin-bottom: 16px;
+        }
+
+        .context-text {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: space-between;
+        }
+
+        .context-card {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            border-radius: 1.2rem;
+            padding: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .context-card h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2a5a3a;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #dce5d2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #6b7c64;
+            font-size: 0.85rem;
+            border-top: 1px solid #dee6d8;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .filters {
+                border-radius: 40px;
+                flex-wrap: wrap;
+                justify-content: center;
+                display: flex;
+            }
+            .filter-btn {
+                padding: 6px 18px;
+                font-size: 0.85rem;
+            }
+            .context-text {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <div class="badge">🌍 Антропологический атлас</div>
+        <h1>Социальные нормы мира</h1>
+        <p>Как разные народы понимают гостеприимство, личное пространство, уважение к старшим и семейные ценности? Сравнительная карта культурных кодов.</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Фильтр по тематикам (для быстрого акцента, но не скрывает карточки, а подсвечивает) 
+    Мы сделаем интеллектуальное выделение карточек, но для наглядности реализуем фильтрацию (показывать все, либо выделять определённые нормы? 
+    Лучше: фильтрация по категории "семья/гостеприимство/личное пространство/иерархия" — при нажатии оставляем только те народы, где есть ярко выраженный аспект? 
+    Но чтобы не вводить в заблуждение: сделаем функциональную фильтрацию карточек по ключевой норме (категория) — это удобно.-->
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div class="filters" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">🌐 Все нормы</button>
+            <button class="filter-btn" data-filter="гостеприимство">🍵 Гостеприимство</button>
+            <button class="filter-btn" data-filter="иерархия">👵 Уважение к старшим</button>
+            <button class="filter-btn" data-filter="личное пространство">🚶 Личное пространство</button>
+            <button class="filter-btn" data-filter="семья">👨‍👩‍👧‍👦 Семейные устои</button>
+        </div>
+        <div style="font-size: 0.85rem; background: #eef1ea; padding: 6px 14px; border-radius: 40px;">
+            📌 Нажми на категорию — сравнение народов
+        </div>
+    </div>
+
+    <!-- динамическая сетка культур -->
+    <div id="cardsContainer" class="comparison-grid"></div>
+
+    <!-- Пояснительная секция о сравнении -->
+    <div class="context-section">
+        <h3>📖 Социальные нормы: почему они различаются?</h3>
+        <div class="context-text">
+            <div class="context-card">
+                <h4>🤝 Гостеприимство</h4>
+                <p>В Кавказском регионе гость — «посланник Бога», а в Японии — строгий этикет и благодарность. В скандинавских странах ценят баланс и ненавязчивость.</p>
+            </div>
+            <div class="context-card">
+                <h4>🧓 Иерархия и возраст</h4>
+                <p>В Китае и Корее конфуцианские традиции ставят возраст во главу уважения. В США индивидуализм смягчает формальные границы, но уважение к опыту остаётся важным.</p>
+            </div>
+            <div class="context-card">
+                <h4>🏡 Личное vs коллективное</h4>
+                <p>Скандинавы ценят дистанцию, а в арабских культурах близкое общение — знак доверия. Понимание различий помогает избегать неловкости.</p>
+            </div>
+        </div>
+        <hr>
+        <em style="display: block; margin-top: 12px;">🔍 Сравнение основано на этнографических исследованиях и культурных обобщениях. Каждое общество многогранно, но представленные черты отражают доминирующие паттерны.</em>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        🌏 Межкультурный мост — исследование социальных норм. Данные носят образовательный характер.<br>
+        Сравнение народов: Япония, Норвегия, Индия, Мексика, Россия (кавказские традиции), Китай.
+    </div>
+</footer>
+
+<script>
+    // БАЗА ДАННЫХ: народы + их социальные нормы по категориям (категории: гостеприимство, иерархия, личное пространство, семья)
+    const culturesData = [
+        {
+            name: "🇯🇵 Япония",
+            region: "Восточная Азия",
+            norms: [
+                { category: "гостеприимство", desc: "Омотэнаси — глубокое радушие, забота без ожидания награды. Поклоны, скромность, важна чистота дома." },
+                { category: "иерархия", desc: "Кэйго (почтительный язык) и поклоны в зависимости от статуса. Глубочайшее уважение к возрасту и должности." },
+                { category: "личное пространство", desc: "Дистанция важна: не приняты объятия, избегают длительного зрительного контакта, очереди соблюдают свято." },
+                { category: "семья", desc: "Традиционная семья (иэ) с коллективной ответственностью. Патриархальные элементы, но современные нуклеарные семьи." }
+            ]
+        },
+        {
+            name: "🇳🇴 Норвегия",
+            region: "Скандинавия",
+            norms: [
+                { category: "гостеприимство", desc: "Неформальное, но сдержанное. Гостей не перегружают вниманием, ценят равенство: сам налей себе кофе." },
+                { category: "иерархия", desc: "Минимальная дистанция в общении, обращение на «ты» (ду) ко всем, включая профессоров и начальников." },
+                { category: "личное пространство", desc: "Священное правило: буферная зона 1+ метр. Не принято садиться рядом в пустом автобусе. Уважение к тишине." },
+                { category: "семья", desc: "Гендерное равенство, отцы активно участвуют в воспитании. Детям предоставляют свободу." }
+            ]
+        },
+        {
+            name: "🇮🇳 Индия",
+            region: "Южная Азия",
+            norms: [
+                { category: "гостеприимство", desc: "Атхити Дево Бхава — «гость равен богу». Угощение сладостями, предложение воды, тёплый приём даже незнакомцев." },
+                { category: "иерархия", desc: "Почтение к старшим, касание ног старейшин. Влияние кастовой системы (формально смягчено, но социальная иерархия сохраняется)." },
+                { category: "личное пространство", desc: "В городах более тесный контакт, чем на западе, но публичное проявление нежности ограничено. Диалектика многолюдности." },
+                { category: "семья", desc: "Коллективизм, расширенные семьи (совместное проживание). Родители выбирают брачных партнёров часто. Сильная поддержка поколений." }
+            ]
+        },
+        {
+            name: "🇲🇽 Мексика",
+            region: "Латинская Америка",
+            norms: [
+                { category: "гостеприимство", desc: "Сердечное и экспрессивное: объятия, похлопывания по спине. Гость всегда сыт и окружён вниманием." },
+                { category: "иерархия", desc: "Уважение к возрасту и авторитету. Обращение «usted» к старшим. Патернализм в семьях и на работе." },
+                { category: "личное пространство", desc: "Близкая дистанция при разговоре, тактильный контакт естественен. Сравнительно мало зон тишины." },
+                { category: "семья", desc: "Крепкие семейные узы, частые встречи всех родственников. Забота о старших и крёстные родители (padrinos)." }
+            ]
+        },
+        {
+            name: "🏔️ Народы Кавказа (Адыги, Чеченцы, Грузины)",
+            region: "Кавказский регион",
+            norms: [
+                { category: "гостеприимство", desc: "Абсолютный закон: гость неприкосновенен. Куначество — традиция принимать путника как родного, лучший стол, отдельная комната." },
+                { category: "иерархия", desc: "Глубочайшее уважение к старшим: им уступают место, не перебивают, встают при входе. Слово аксакала непререкаемо." },
+                { category: "личное пространство", desc: "В обществе более тесные мужские и женские круги, но сдержанность в присутствии чужих. Кодекс чести (адыгэ хабзэ)." },
+                { category: "семья", desc: "Кровнородственные связи, многопоколенные дома. Защита чести семьи, высокая роль рода (тейп)." }
+            ]
+        },
+        {
+            name: "🇨🇳 Китай",
+            region: "Восточная Азия",
+            norms: [
+                { category: "гостеприимство", desc: "Чайная церемония, угощение подаётся обильно. Принято отказываться сначала, чтобы не выглядеть жадным." },
+                { category: "иерархия", desc: "Конфуцианская иерархия: старший по возрасту/статусу имеет приоритет. Особый этикет с начальством и родителями." },
+                { category: "личное пространство", desc: "В метро и очередях более высокая терпимость к тесноте, но при этом социальная дистанция уважается через статус." },
+                { category: "семья", desc: "Сыновья почтительность (сяо) — фундамент. Родители выбирают имена, помогают с жильём, ожидается уход за престарелыми." }
+            ]
+        }
+    ];
+
+    // функция рендера карточек с возможностью фильтрации по категории.
+    // Если фильтр = 'all' – показываем все карточки, иначе проверяем, есть ли у народа норма с такой категорией (хотя у каждого есть все категории, но для демонстрации).
+    // Цель фильтра: при выборе "гостеприимство" показываем все народы, но дополнительно можно подсветить? 
+    // Но по заданию "сравнение социальных норм" — отображаем всех, но пользователь видит карточки и категорию.
+    // Однако фильтр будет отбирать карточки народов, у которых присутствует нужная категория — у всех есть эти категории, значит смысл фильтра в акценте внимания?
+    // Чтобы было интереснее: сделаем так что фильтр показывает все карточки, но временно скрывает те нормы, которые не относятся к выбранной категории? 
+    // Это более полезно – юзер видит срез конкретной нормы у всех культур. Давайте реализуем умный режим: скрытие блоков норм, не соответствующих фильтру, но карточки полностью не исчезают.
+    // Только если фильтр 'all' – показываем все блоки. Иначе прячем категории, которые не равны выбранной.
+    // Это идеальный UX для сравнения "гостеприимство" во всех культурах.
+    let currentFilter = "all";   // 'all', либо название категории
+
+    function renderCards() {
+        const container = document.getElementById('cardsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        
+        culturesData.forEach(culture => {
+            // Создаём карточку
+            const card = document.createElement('div');
+            card.className = 'culture-card';
+            
+            // заголовок
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'card-header';
+            headerDiv.innerHTML = `
+                <h3>${culture.name}</h3>
+                <div class="region">📍 ${culture.region}</div>
+            `;
+            card.appendChild(headerDiv);
+            
+            const normListDiv = document.createElement('div');
+            normListDiv.className = 'norm-list';
+            
+            // проходим по нормам, решаем показывать или нет в зависимости от фильтра
+            culture.norms.forEach(norm => {
+                const shouldShow = (currentFilter === 'all') || (norm.category === currentFilter);
+                if (!shouldShow) return;
+                
+                const normItem = document.createElement('div');
+                normItem.className = 'norm-item';
+                // заголовок категории с иконкой (необяз)
+                let categoryIcon = '';
+                if (norm.category === 'гостеприимство') categoryIcon = '🍵 ';
+                else if (norm.category === 'иерархия') categoryIcon = '👵 ';
+                else if (norm.category === 'личное пространство') categoryIcon = '🚶 ';
+                else if (norm.category === 'семья') categoryIcon = '👨‍👩‍👧 ';
+                
+                normItem.innerHTML = `
+                    <div class="norm-category">${categoryIcon}${norm.category.toUpperCase()}</div>
+                    <div class="norm-desc">${norm.desc}</div>
+                `;
+                normListDiv.appendChild(normItem);
+            });
+            
+            // если после фильтрации в карточке нет норм (может быть при баге, но все культуры содержат все категории, но для безопасности)
+            if (normListDiv.children.length === 0) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.style.padding = '20px';
+                emptyMsg.style.textAlign = 'center';
+                emptyMsg.style.color = '#8a9b80';
+                emptyMsg.innerText = 'Нет данных по выбранной категории норм';
+                normListDiv.appendChild(emptyMsg);
+            }
+            
+            card.appendChild(normListDiv);
+            
+            // футер-инфо
+            const footerNote = document.createElement('div');
+            footerNote.className = 'footer-note';
+            footerNote.innerHTML = '📖 Основано на этнографических моделях';
+            card.appendChild(footerNote);
+            
+            container.appendChild(card);
+        });
+        
+        // Если нет карточек отображаем плейсхолдер ? но у нас всегда есть народы, и они все содержат категории.
+        if (container.children.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding: 60px;">Нет культур, удовлетворяющих фильтру. Выберите другую категорию.</div>';
+        }
+    }
+    
+    // функция обновления активного состояния кнопок
+    function setActiveFilterButton(selectedFilter) {
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => {
+            const filterValue = btn.getAttribute('data-filter');
+            if (filterValue === selectedFilter) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+    
+    // обработчики фильтров
+    function initFilters() {
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filterValue = btn.getAttribute('data-filter');
+                if (filterValue === 'all') {
+                    currentFilter = 'all';
+                } else if (filterValue === 'гостеприимство') {
+                    currentFilter = 'гостеприимство';
+                } else if (filterValue === 'иерархия') {
+                    currentFilter = 'иерархия';
+                } else if (filterValue === 'личное пространство') {
+                    currentFilter = 'личное пространство';
+                } else if (filterValue === 'семья') {
+                    currentFilter = 'семья';
+                } else {
+                    currentFilter = 'all';
+                }
+                setActiveFilterButton(currentFilter);
+                renderCards();
+                // добавим плавный скролл к сетке для удобства
+                const container = document.getElementById('cardsContainer');
+                if(container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    }
+    
+    // дополнительный эффект: подсказка при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+        renderCards();
+        initFilters();
+        // добавим анимацию небольшую
+        const style = document.createElement('style');
+        style.textContent = `
+            .norm-item {
+                transition: all 0.15s ease;
+            }
+            .culture-card {
+                transition: transform 0.22s ease, box-shadow 0.25s;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+</body>
+</html>
